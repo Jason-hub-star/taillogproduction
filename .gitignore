@@ -1,0 +1,38 @@
+# 레거시 프로젝트 (참조용, git 추적 제외)
+dogpose/
+dog-mcp/
+DogCoach/
+dogfitai/
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Build
+.next/
+out/
+dist/
+build/
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Supabase
+supabase/.temp/
