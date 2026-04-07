@@ -6,6 +6,9 @@ import {
   BottomTabBar,
   StatBox,
   SectionLabel,
+  PrimaryButton,
+  SecondaryButton,
+  DogAvatarBadge,
 } from "@/components/shared";
 
 /**
@@ -79,9 +82,24 @@ export default function ComponentsDevPage() {
             <StatusBadge variant="success">자동화 정상</StatusBadge>
           </div>
         </InfoCard>
+
+        {/* 8. PrimaryButton + SecondaryButton */}
+        <SectionLabel>버튼</SectionLabel>
+        <div className="flex gap-spacing-3">
+          <PrimaryButton>로그인 시작</PrimaryButton>
+          <SecondaryButton>데모 보기</SecondaryButton>
+        </div>
+
+        {/* 9. DogAvatarBadge */}
+        <SectionLabel>아바타 배지</SectionLabel>
+        <div className="flex items-center gap-spacing-3">
+          <DogAvatarBadge name="루나" size="sm" />
+          <DogAvatarBadge name="맥스" size="md" />
+          <DogAvatarBadge name="코코" size="lg" />
+        </div>
       </div>
 
-      {/* 7. BottomTabBar */}
+      {/* 10. BottomTabBar */}
       <BottomTabBar activeTab="dashboard" />
     </AppShell>
   );

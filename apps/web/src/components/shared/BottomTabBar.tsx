@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -12,8 +13,8 @@ const TABS = [
 
 type TabKey = (typeof TABS)[number]["key"];
 
-interface BottomTabBarProps {
-  activeTab: TabKey;
+export interface BottomTabBarProps {
+  activeTab?: TabKey;
   className?: string;
 }
 
@@ -21,8 +22,14 @@ interface BottomTabBarProps {
  * 4탭 하단 네비게이션
  * S02: 정확히 Dashboard / Monitor / Training / Profile
  * 추가 탭 금지 — UI-SPEC.md 준수
+ *
+ * activeTab을 주지 않으면 pathname으로 자동 감지
  */
 export function BottomTabBar({ activeTab, className }: BottomTabBarProps) {
+  const pathname = usePathname();
+  const resolved =
+    activeTab ?? TABS.find((t) => pathname.startsWith(t.href))?.key ?? "dashboard";
+
   return (
     <nav
       aria-label="메인 네비게이션"
@@ -32,7 +39,7 @@ export function BottomTabBar({ activeTab, className }: BottomTabBarProps) {
       )}
     >
       {TABS.map((tab) => {
-        const isActive = activeTab === tab.key;
+        const isActive = resolved === tab.key;
         return (
           <Link
             key={tab.key}

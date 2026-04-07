@@ -2,6 +2,7 @@
 
 ## Current Phase
 - Phase 2 (디자인 토큰 / 공통 셸): done (2026-04-07)
+- Phase 3 (공개 진입 / 인증): in progress — 구조 완료, 프론트 UI 미구현
 
 ## Active Tracks
 
@@ -11,17 +12,43 @@
 - apps/api FastAPI 스켈레톤: done (2026-04-07)
 - tokens.css UI-SPEC.md S02 전수 토큰: done (2026-04-07)
 - globals.css @theme Tailwind v4 연결: done (2026-04-07)
-- 공통 컴포넌트 7개: done (2026-04-07)
+- 공통 컴포넌트 10개 (7 + PrimaryButton/SecondaryButton/DogAvatarBadge): done (2026-04-07)
 - /dev/components 시각 검증 라우트: done (2026-04-07)
 - Pretendard 로컬 폰트 로딩: done (2026-04-07)
 - self-review hook + turbo gate 강제 메커니즘: done (2026-04-07)
 
 ### Phase 3 — 공개 진입 / 인증
-- 랜딩 페이지: planned
-- 로그인 (Google + Kakao OAuth): planned
-- Auth callback: planned
-- 데모 진입: planned
-- middleware 리다이렉트: planned
+
+#### 3A. 구조/배관 (scaffolding) — done
+- Supabase 패키지 설치 (@supabase/ssr + supabase-js): done (2026-04-07)
+- Supabase 클라이언트 3종 (browser, SSR, middleware helper): done (2026-04-07)
+- supabase init + config.toml (redirect URL, 익명 로그인, Google/Kakao provider): done (2026-04-07)
+- proxy.ts 인증 가드 (Next.js 16, AUTH-SPEC.md 리다이렉트): done (2026-04-07)
+- 라우트 구조: (marketing)/, login/, auth/callback/, demo/, (app)/: done (2026-04-07)
+- (app) 그룹 레이아웃 + BottomTabBar (pathname 자동 감지): done (2026-04-07)
+- 4탭 placeholder (dashboard, monitor, training, profile): done (2026-04-07)
+- features 폴더 분리 (landing, login, demo): done (2026-04-07)
+- FastAPI 데모 라우터 (프리셋 강아지 데이터): done (2026-04-07)
+- .env.local 생성 (실제 anon key): done (2026-04-07)
+- Supabase config push (redirect URL + 익명 로그인 활성화): done (2026-04-07)
+- turbo build 통과 (10 라우트): done (2026-04-07)
+- Google OAuth 파이프라인 검증 (login → Google → callback 도달): done (2026-04-07)
+
+#### 3B. 외부 설정 — 부분 완료
+- .env.local 실제 값 설정: done (2026-04-07)
+- Google OAuth 클라이언트 생성 + Supabase 등록: done (2026-04-07)
+- Supabase Auth > Redirect URLs + 익명 로그인: done (2026-04-07)
+- Kakao OAuth 앱 생성 + Supabase 등록: pending (주인님 작업)
+- Google 계정 실제 로그인 E2E 테스트: pending (주인님 작업)
+
+#### 3C. 프론트엔드 UI 구현 — 미착수
+- 랜딩 페이지 12섹션 감정 흐름 (현재 3섹션 뼈대만): planned
+  - Hero / SocialProof / Problem / Solution / Process / Testimonials / FAQ / CTA
+- 로그인 페이지 시안 디테일 반영: planned
+- 데모 진입 페이지 UX 보강: planned
+- 반응형/모바일 최적화: planned
+- framer-motion 인터랙션/애니메이션: planned
+- ESLint 설정: planned
 
 ### Phase 4 — 온보딩
 - 첫 DB 마이그레이션: planned
@@ -30,19 +57,20 @@
 
 ## Execution Checklist
 
-### P0 — Immediate (Phase 3 착수 전)
-- [ ] PrimaryButton / SecondaryButton / DogAvatarBadge 컴포넌트 추가
-- [ ] ESLint 설정 추가
-- [ ] git 초기 커밋 + GitHub push
+### P0 — Phase 3 남은 주인님 작업
+- [x] `.env.local` 생성
+- [x] Google OAuth 클라이언트 + Supabase 등록
+- [x] Supabase Auth URL + 익명 로그인 설정
+- [ ] Kakao OAuth 앱 생성 + Supabase 등록
+- [ ] Google 계정 실제 로그인 → `/dashboard` 도착 E2E
 
-### P1 — Phase 3 Core
-- [ ] Supabase Auth 설정 (Google + Kakao)
-- [ ] 랜딩 페이지 (DogCoach 12섹션 감정 흐름 참고)
-- [ ] 로그인 페이지
-- [ ] middleware.ts AUTH-SPEC.md 리다이렉트 테이블
-- [ ] 데모 세션 백엔드
+### P1 — Phase 3 프론트 UI 구현
+- [ ] 랜딩 12섹션 (S02 시안 + DogCoach 감정 흐름 참고)
+- [ ] 로그인 페이지 시안 매칭
+- [ ] 데모 페이지 UX
+- [ ] 애니메이션/반응형
 
-### P2 — Phase 4 Core
+### P2 — Phase 4 준비
 - [ ] 첫 마이그레이션 (users, dogs, dog_env, dog_memberships, user_settings)
 - [ ] supabase gen types → database.types.ts 파이프라인
 - [ ] 온보딩 3단계 UI + Zod validation

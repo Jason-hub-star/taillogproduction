@@ -5,3 +5,6 @@ export { StatusBadge } from "./StatusBadge";
 export { BottomTabBar } from "./BottomTabBar";
 export { StatBox } from "./StatBox";
 export { SectionLabel } from "./SectionLabel";
+export { PrimaryButton } from "./PrimaryButton";
+export { SecondaryButton } from "./SecondaryButton";
+export { DogAvatarBadge } from "./DogAvatarBadge";
