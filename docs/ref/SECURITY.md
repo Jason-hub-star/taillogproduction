@@ -23,6 +23,7 @@
 
 원칙:
 
+- 강아지당 `active primary_guardian`은 1명만 허용
 - `behavior_logs`는 guardian writable 유지
 - `dog_env`는 guardian writable 유지
 - `dogs` 핵심 수정은 primary_guardian
@@ -37,6 +38,7 @@
 - 현재 웹 MVP는 업로드 기반이므로 `원본 최소 보관`으로 해석
 - membership 제거 직후 권한 판정은 JWT 캐시보다 DB 조회를 우선
 - raw payload, reasoning, ingest metadata는 프론트 direct expose 금지
+- 외부 공유 리포트는 서버 route에서 exact `share_token` 검증으로만 노출하고, anon direct table select는 두지 않는다
 
 ## membership 상태 규칙
 
@@ -60,6 +62,7 @@
 
 - `dogs.user_id`를 최종 권한 기준으로 사용하지 않기
 - `dog_memberships`의 `active membership` 기준 유지
+- `dog_memberships` self-insert는 새로 만든 본인 dog에 대한 첫 `primary_guardian` 등록으로만 제한
 - `dog_env`, `behavior_logs`만 guardian writable 예외
 - `dog_notification_settings`, 초대, 권한 변경은 primary_guardian 유지
 

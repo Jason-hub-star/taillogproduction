@@ -946,40 +946,44 @@ Supabase
 
 ## §14. 데이터 모델 핵심 구조
 
-### 14-1. 유지할 핵심 테이블
+### 14-1. public 스키마 테이블
 
-- `users`
+> **명칭 변경 (2026-04-07)**: `users` → `profiles` (auth.users FK 패턴). `agent_logs` 폐지 → `agent_runs` + `audit_logs` + `private.agent_reasoning_logs`로 분리.
+
+**Core**
+- `profiles` — auth.users 확장, 온보딩 상태
 - `dogs`
 - `dog_env`
-- `behavior_logs`
+- `dog_memberships` — 권한 진실값
 - `user_settings`
-- `pose_sessions`
-- `pose_keypoints`
-- `muscle_analysis`
+
+**Analysis**
+- `behavior_logs`
+- `pose_sessions`, `pose_keypoints`, `muscle_analysis`
 - `behavior_analysis`
 - `reports`
-- `agent_notifications`
-- `agent_logs`
 
-### 14-2. 멀티-guardian/보안 대응으로 추가할 핵심 테이블
-
-- `dog_memberships`
+**Family**
 - `dog_invites`
 - `dog_notification_settings`
-- `agent_commands`
-- `agent_runs`
-- `agent_approvals`
+
+**Notification & Automation**
+- `agent_notifications`
+- `agent_commands`, `agent_runs`, `agent_approvals`
 - `audit_logs`
+
+### 14-2. private 스키마 테이블
+
+- `private.agent_reasoning_logs` — 판단 근거 (프론트 비노출)
+- `private.video_ingest_jobs` — 영상 처리 작업
+- `private.idempotency_keys` — 범용 멱등성 저장소
+- `private.demo_sessions` — 데모 TTL/rate-limit/revoke
 
 ### 14-3. 관계 원칙
 
-기존 단일 owner 해석:
-
-`users -> dogs`
-
-최신 권장안:
-
-`users -> dog_memberships -> dogs`
+```
+auth.users → profiles → dog_memberships → dogs
+```
 
 ### 14-4. 핵심 해석
 
@@ -1686,7 +1690,7 @@ apps/api/
 #### 1단계. 사전 잠금
 
 - 기존 owner 컬럼 의존 경로 식별
-- `agent_notifications`, `agent_logs`의 `dog_id` 계약 확인
+- `agent_notifications`의 `dog_id` 계약 확인
 - 개인 설정과 강아지 공용 설정 혼동 경로 식별
 
 #### 2단계. 스키마 추가
@@ -1751,7 +1755,7 @@ apps/api/
 ### 28-2. 현재 구현 시 주의사항
 
 - SQL 초안은 계약용 초안이며 실제 컬럼명과 enum명에 맞춰 검증해야 한다.
-- `agent_notifications`, `agent_logs`의 최종 `dog_id` 계약이 잠기기 전까지 일부 정책은 선택 적용 상태다.
+- `agent_notifications`의 최종 `dog_id` 계약이 잠기기 전까지 일부 정책은 선택 적용 상태다.
 - `dog_env`는 guardian writable로 유지하지만, 건강 민감 필드가 늘어나면 분리 후보로 관리한다.
 
 ### 28-3. 최신 보안 기준 한 줄 요약

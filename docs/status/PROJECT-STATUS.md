@@ -3,6 +3,7 @@
 ## Current Phase
 - Phase 2 (디자인 토큰 / 공통 셸): done (2026-04-07)
 - Phase 3 (공개 진입 / 인증): in progress — 구조 완료, 프론트 UI 미구현
+- Phase 4 (온보딩): in progress — DB 마이그레이션 완료, 프론트 미구현
 
 ## Active Tracks
 
@@ -51,9 +52,31 @@
 - ESLint 설정: planned
 
 ### Phase 4 — 온보딩
-- 첫 DB 마이그레이션: planned
-- 온보딩 3단계: planned
-- Zod 스키마: planned
+
+#### 4A. DB 스키마 — done
+- 종합 마이그레이션 (23테이블 + 9 enum + RLS): done (2026-04-07)
+  - profiles (auth.users FK), dogs, dog_env, dog_memberships, user_settings
+  - behavior_logs, pose_sessions, pose_keypoints, muscle_analysis, behavior_analysis, reports
+  - dog_invites, dog_notification_settings, agent_notifications
+  - agent_commands, agent_runs, agent_approvals, audit_logs
+  - private.idempotency_keys, private.demo_sessions
+  - private.agent_reasoning_logs, private.video_ingest_jobs
+- RLS 헬퍼 함수 (private.is_active_dog_member, private.has_dog_role): done (2026-04-07)
+- RLS 정책 전체 (membership 기반 + primary_guardian 제한): done (2026-04-07)
+- API 뷰 (api.my_dogs, api.agent_command_summaries): done (2026-04-07)
+- primary_guardian 1명 unique index: done (2026-04-07)
+- 문서 동기화 (SCHEMA.md 재작성, overview-v3.md §14 갱신): done (2026-04-07)
+
+#### 4B. 타입 생성 파이프라인 — planned
+- supabase gen types → database.types.ts: planned
+- turbo pipeline: gen-types → typecheck → build: planned
+
+#### 4C. 온보딩 UI — planned
+- Zod 스키마 (form validation + API 계약): planned
+- /onboarding/basic (강아지 기본 정보): planned
+- /onboarding/behavior (대표 문제행동): planned
+- /onboarding/environment (생활 환경): planned
+- proxy.ts survey 완료 분기 구현: planned
 
 ## Execution Checklist
 
@@ -70,7 +93,9 @@
 - [ ] 데모 페이지 UX
 - [ ] 애니메이션/반응형
 
-### P2 — Phase 4 준비
-- [ ] 첫 마이그레이션 (users, dogs, dog_env, dog_memberships, user_settings)
+### P2 — Phase 4 나머지
+- [x] 첫 마이그레이션 (profiles, dogs, dog_env, dog_memberships + 전체 스키마)
 - [ ] supabase gen types → database.types.ts 파이프라인
-- [ ] 온보딩 3단계 UI + Zod validation
+- [ ] Zod 스키마 (온보딩 form validation)
+- [ ] 온보딩 3단계 UI
+- [ ] proxy.ts survey 완료 분기
