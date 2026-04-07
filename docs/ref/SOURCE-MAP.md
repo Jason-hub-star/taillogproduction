@@ -11,6 +11,22 @@
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/components/features/landing/ProblemSection.tsx`
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/components/features/landing/SolutionSection.tsx`
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/components/features/landing/ProcessSection.tsx`
+- Taillog 현재 랜딩 파일 구조 (포팅 결과):
+  - `/Users/family/jason/taillogproduction/apps/web/src/app/(marketing)/page.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingHero.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingValueProps.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingSolution.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingProblem.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingABCSolution.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingSocialProof.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingBehaviorMap.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingSeamless.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingFlow.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingExpertSynergy.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingTestimonials.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingPricing.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingFAQ.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingFinalCta.tsx`
 - DogCoach dashboard UI 참고:
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/app/(app)/dashboard/page.tsx`
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/components/features/dashboard/MainDashboardTab.tsx`
@@ -28,6 +44,24 @@
 - DogCoach onboarding feature:
   - `/Users/family/jason/taillogproduction/DogCoach/Backend/app/features/onboarding/router.py`
   - `/Users/family/jason/taillogproduction/DogCoach/Backend/app/features/onboarding/service.py`
+
+## 2-1. Surface layout 참고
+
+- DogCoach public/app layout 분리:
+  - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/app/(public)/layout.tsx`
+  - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/app/(app)/layout.tsx`
+- Taillog 현재 shell 분리:
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/MarketingShell.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/AuthShell.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/AppShell.tsx`
+
+## 2-2. Shared UI primitive 참고
+
+- Taillog shared primitive:
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/Card.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/Avatar.tsx`
+- 랜딩 적용 예시:
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingTestimonials.tsx`
 
 ## 3. 포즈 분석 참고
 

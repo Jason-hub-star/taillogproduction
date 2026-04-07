@@ -2,8 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import {
+  InfoCard,
+  PrimaryButton,
+  SectionLabel,
+  TopHeroCard,
+} from "@/components/shared";
 import { createClient } from "@/lib/supabase/client";
-import { AppShell, TopHeroCard, InfoCard, PrimaryButton, SectionLabel } from "@/components/shared";
 
 export default function DemoPage() {
   const router = useRouter();
@@ -13,8 +18,6 @@ export default function DemoPage() {
     setLoading(true);
 
     const supabase = createClient();
-
-    // 익명 로그인으로 데모 세션 발급
     const { error } = await supabase.auth.signInAnonymously();
 
     if (error) {
@@ -23,12 +26,11 @@ export default function DemoPage() {
       return;
     }
 
-    // TODO: 프리셋 강아지 데이터 로드 (백엔드 API 연동)
     router.replace("/dashboard");
   };
 
   return (
-    <AppShell>
+    <>
       <TopHeroCard>
         <p className="text-caption font-semibold text-accent-strong uppercase">
           DEMO
@@ -39,18 +41,18 @@ export default function DemoPage() {
           먼저 체험해보세요
         </h1>
         <p className="mt-spacing-3 text-body text-text-secondary leading-relaxed">
-          프리셋 강아지 데이터로 대시보드, 모니터, 훈련 기능을 둘러볼 수
+          프리셋 강아지 데이터로 대시보드, 모니터, 훈련 흐름을 빠르게 둘러볼 수
           있습니다.
         </p>
       </TopHeroCard>
 
-      <div className="mt-spacing-5 px-spacing-4">
+      <div className="mt-spacing-5">
         <PrimaryButton onClick={startDemo} loading={loading}>
           데모 시작하기
         </PrimaryButton>
       </div>
 
-      <div className="mt-spacing-5 px-spacing-4 pb-spacing-7">
+      <div className="mt-spacing-5">
         <InfoCard>
           <SectionLabel>안내</SectionLabel>
           <ul className="mt-spacing-2 space-y-spacing-1 text-caption text-text-secondary leading-relaxed">
@@ -60,6 +62,6 @@ export default function DemoPage() {
           </ul>
         </InfoCard>
       </div>
-    </AppShell>
+    </>
   );
 }

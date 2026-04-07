@@ -2,7 +2,7 @@
 
 ## Current Phase
 - Phase 2 (디자인 토큰 / 공통 셸): done (2026-04-07)
-- Phase 3 (공개 진입 / 인증): in progress — 구조 완료, 프론트 UI 미구현
+- Phase 3 (공개 진입 / 인증): in progress — 구조 완료, 랜딩 레거시 포팅 완료, 로그인/데모 2차 UI 진행 대기
 - Phase 4 (온보딩): in progress — DB 마이그레이션 완료, 프론트 미구현
 
 ## Active Tracks
@@ -42,14 +42,29 @@
 - Kakao OAuth 앱 생성 + Supabase 등록: pending (주인님 작업)
 - Google 계정 실제 로그인 E2E 테스트: pending (주인님 작업)
 
-#### 3C. 프론트엔드 UI 구현 — 미착수
-- 랜딩 페이지 12섹션 감정 흐름 (현재 3섹션 뼈대만): planned
-  - Hero / SocialProof / Problem / Solution / Process / Testimonials / FAQ / CTA
+#### 3C. 프론트엔드 UI 구현 — 진행중
+- 랜딩 페이지 레거시(DogCoach) 전체 섹션 포팅 + Taillog 카피 반영: done (2026-04-08)
+  - Hero / ValueProps / Solution / Problem / ABCSolution / SocialProof / BehaviorMap / Seamless / Process / ExpertSynergy / Testimonials / Pricing / FAQ / FinalCTA
+- 랜딩 Hero/Problem/FAQ/CTA 중심 인터랙션 복원: done (2026-04-08)
+- 랜딩 shared primitive 도입 (Card, Avatar): done (2026-04-08)
+- 랜딩 토큰 정합성 정책 확정 (strict token-only vs hybrid): pending (주인님 결정)
 - 로그인 페이지 시안 디테일 반영: planned
 - 데모 진입 페이지 UX 보강: planned
-- 반응형/모바일 최적화: planned
-- framer-motion 인터랙션/애니메이션: planned
+- 반응형/모바일 최적화 점검: in progress
 - ESLint 설정: planned
+
+### 현재 프론트 파일 구조 (Phase 3 기준)
+- app route groups
+  - `apps/web/src/app/(marketing)/`
+  - `apps/web/src/app/(auth)/login`
+  - `apps/web/src/app/(auth)/demo`
+  - `apps/web/src/app/(app)/dashboard|monitor|training|profile`
+- shared shells
+  - `apps/web/src/components/shared/MarketingShell.tsx`
+  - `apps/web/src/components/shared/AuthShell.tsx`
+  - `apps/web/src/components/shared/AppShell.tsx`
+- landing features
+  - `apps/web/src/features/landing/` (Hero~FinalCta, 총 15개 파일)
 
 ### Phase 4 — 온보딩
 
@@ -107,7 +122,8 @@
 - [ ] Google 계정 실제 로그인 → `/dashboard` 도착 E2E
 
 ### P1 — Phase 3 프론트 UI 구현
-- [ ] 랜딩 12섹션 (S02 시안 + DogCoach 감정 흐름 참고)
+- [x] 랜딩 레거시 섹션 포팅 + 카피 교체
+- [ ] 랜딩 토큰 strict 일치 여부 결정
 - [ ] 로그인 페이지 시안 매칭
 - [ ] 데모 페이지 UX
 - [ ] 애니메이션/반응형

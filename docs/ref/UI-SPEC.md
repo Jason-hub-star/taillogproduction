@@ -11,6 +11,14 @@
 - 시안에서 채택한 레이아웃/카드 우선순위/톤은 이 문서에 다시 반영한 뒤 구현한다.
 - 시안 생성 스크립트는 `/Users/family/jason/taillogproduction/scripts/` 작업공간에서 실행한다.
 
+## Surface Layout Rules
+
+- `Landing`은 `MarketingShell` 기준의 공개 캔버스를 사용한다.
+- `Landing`은 `AppShell`의 `max-w-[430px]` 앱 뷰포트에 넣지 않는다.
+- `Login`, `Demo`, `Onboarding`은 `AuthShell` 기준의 집중형 레이아웃을 사용한다.
+- `Dashboard / Monitor / Training / Profile`만 `AppShell`을 사용한다.
+- 공개 랜딩은 데스크톱과 모바일을 모두 고려한 넓은 섹션 리듬을 먼저 잡고, 앱 내부는 모바일 우선 카드 문법을 사용한다.
+
 ## Dashboard
 
 우선 순서:
@@ -132,6 +140,7 @@
 목적:
 
 - 첫 진입에서 제품 가치와 신뢰감을 짧게 전달한다.
+- 현재 구현 상태: DogCoach 랜딩 리듬 기반 포팅 완료 (2026-04-08), 토큰 정합성 정책(strict/hybrid)은 결정 대기.
 
 핵심 요소:
 
@@ -150,6 +159,7 @@
 
 - 대시보드 카드 전체를 랜딩에 과하게 노출
 - 기술 설명을 첫 화면에 길게 노출
+- `AppShell`에 랜딩 전체를 감싸 넣기
 
 ### 2. Login
 

@@ -14,6 +14,17 @@
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/app/login/page.tsx`
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/app/auth/callback/page.tsx`
 
+### Surface Shell 분리
+
+- `Landing`은 `MarketingShell`, `Login/Demo/Onboarding`은 `AuthShell`, 앱 내부 4탭은 `AppShell`을 사용한다.
+- `AppShell`은 `Dashboard / Monitor / Training / Profile` 전용이다.
+- 공개 랜딩이나 인증 화면을 `AppShell`의 430px 앱 뷰포트에 넣지 않는다.
+- 참고:
+  - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/app/(public)/layout.tsx`
+  - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/app/(app)/layout.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/MarketingShell.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/AuthShell.tsx`
+
 ### feature 단위 컴포넌트 분리
 
 - 화면 컴포넌트는 feature 폴더 아래 둔다.
@@ -21,6 +32,15 @@
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/components/features/dashboard/`
   - `/Users/family/jason/taillogproduction/DogCoach/Frontend/src/components/features/survey/`
   - `/Users/family/jason/taillogproduction/dogpose/frontend/src/components/`
+
+### shared UI primitive 재사용
+
+- 반복되는 카드/아바타 표시는 feature 안에서 직접 다시 만들지 말고 `shared` primitive로 묶는다.
+- 현재 랜딩 후기 섹션은 `Card`, `CardContent`, `Avatar`, `AvatarFallback`을 재사용 기준으로 삼는다.
+- 참고:
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/Card.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/components/shared/Avatar.tsx`
+  - `/Users/family/jason/taillogproduction/apps/web/src/features/landing/LandingTestimonials.tsx`
 
 ### 로그인/온보딩 패턴
 

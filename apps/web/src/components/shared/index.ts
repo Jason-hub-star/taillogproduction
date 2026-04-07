@@ -1,4 +1,8 @@
 export { AppShell } from "./AppShell";
+export { MarketingShell } from "./MarketingShell";
+export { AuthShell } from "./AuthShell";
+export { Avatar, AvatarFallback } from "./Avatar";
+export { Card, CardContent } from "./Card";
 export { TopHeroCard } from "./TopHeroCard";
 export { InfoCard } from "./InfoCard";
 export { StatusBadge } from "./StatusBadge";
