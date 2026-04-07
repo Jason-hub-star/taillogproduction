@@ -72,6 +72,21 @@
 - 승인/거절은 기본적으로 primary_guardian
 - worker만 executed 상태를 확정
 
+## 보안 검증 테스트
+
+`supabase/tests/`에 191건의 SQL 테스트로 다음을 자동 검증한다:
+
+- **RLS 활성화**: public 18테이블 전체 RLS ON 확인
+- **FORCE RLS**: dogs, dog_memberships, dog_invites, agent_commands, agent_approvals (service_role도 정책 적용)
+- **정책 수**: 테이블별 정책 수 정확성 (agent_commands 0개 = service_role only 등)
+- **anon 차단**: public 스키마에 anon 바인딩 정책 0개
+- **private 접근**: anon/authenticated에 private 스키마 직접 USAGE 없음
+- **GRANT**: RLS 헬퍼에 authenticated EXECUTE만, api 뷰에 authenticated SELECT만
+- **데이터 무결성**: FK CASCADE, UNIQUE 위반, CHECK 위반, Enum 거부, 복합 FK 일관성
+- **one_active_primary**: 같은 dog에 active primary_guardian 2명 차단 (UNIQUE partial index)
+
+실행: `bash supabase/tests/run-all.sh`
+
 ## 실제 참고 자료
 
 - SQL 초안: `/Users/family/jason/taillogproduction/supabase_migration_multiguardian_security_draft.sql`

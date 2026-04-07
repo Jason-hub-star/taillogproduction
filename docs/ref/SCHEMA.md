@@ -196,9 +196,31 @@ auth.users → profiles → dog_memberships → dogs
 - `training_progress` / `training_sessions`: Training 탭 반복 사용 흐름 시 필요
 - `analysis_artifacts`: 대표 프레임/오버레이/썸네일 메타 분리 시 필요
 
+## TypeScript 타입 생성 규칙
+
+- 명령어: `supabase gen types typescript --project-id qufjlveukaoiokhpkhwj --schema public,api`
+- 출력: `apps/web/src/lib/supabase/database.types.ts` (git 커밋 대상)
+- 제네릭 주입: `client.ts`, `server.ts`, `middleware.ts` 3곳에 `<Database>` 주입
+- turbo 체인: `gen-types → typecheck → build` (타입 없이 빌드 불가)
+- 타입 속성명 = DB 컬럼명 (snake_case 유지, camelCase 변환 금지)
+- Python(FastAPI)은 SQLAlchemy 모델로 자체 관리
+
+## 스키마 검증 테스트
+
+`supabase/tests/` 디렉토리에 SQL 기반 검증 스위트가 있다.
+
+| 파일 | 테스트 수 | 범위 |
+|------|----------|------|
+| `00_schema_validation.sql` | 140 | 테이블/뷰 존재, 제약조건(FK/UNIQUE/CHECK/NOT NULL), Enum 9종+값 수, 인덱스 16개, 트리거 12개, 함수 5개, RLS 활성화/FORCE, 정책 수, anon 차단, private 접근, GRANT, security_invoker |
+| `02_data_integrity.sql` | 51 | FK CASCADE, CHECK 위반, UNIQUE 위반, 트리거 바인딩, Enum 거부, FK 미존재 참조+RESTRICT, 복합 FK 일관성, 멱등성/데모 TTL, purge 함수, DEFAULT 값, security_invoker |
+
+실행: `bash supabase/tests/run-all.sh`
+- 데이터 무결성 테스트는 `BEGIN → ROLLBACK`으로 감싸서 DB에 잔존 데이터 없음
+
 ## 구현 파일
 
 - 마이그레이션: `supabase/migrations/20260407000000_initial_schema.sql`
+- 테스트: `supabase/tests/` (191건)
 - 상위 SSOT: `overview-v3.md`
 - 보안 세부: `docs/ref/SECURITY.md`
 - 폐기 초안: `docs/archive/supabase_migration_multiguardian_security_draft.sql`

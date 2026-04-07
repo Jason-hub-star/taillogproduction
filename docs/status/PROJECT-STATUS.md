@@ -67,9 +67,28 @@
 - primary_guardian 1명 unique index: done (2026-04-07)
 - 문서 동기화 (SCHEMA.md 재작성, overview-v3.md §14 갱신): done (2026-04-07)
 
-#### 4B. 타입 생성 파이프라인 — planned
-- supabase gen types → database.types.ts: planned
-- turbo pipeline: gen-types → typecheck → build: planned
+#### 4A-2. DB 스키마 검증 테스트 — done
+- SQL 기반 스키마 검증 스위트 (191건): done (2026-04-07)
+  - 00_schema_validation.sql: 140건 (테이블/뷰/제약/Enum/인덱스/트리거/함수/RLS/GRANT)
+  - 02_data_integrity.sql: 51건 (CASCADE/CHECK/UNIQUE/Enum거부/복합FK/멱등성TTL/DEFAULT)
+  - run-all.sh 러너: 191/191 ALL PASS 확인
+
+#### 4B. 타입 생성 파이프라인 — done
+
+**잠금 결정 (2026-04-07):**
+1. 스키마 대상: `--schema public,api` (api 뷰 2개뿐이라 public 필수)
+2. 제네릭 주입: `createClient<Database>()` (안 하면 타입 생성 무의미)
+3. turbo 체인: `gen-types → typecheck → build` 강제
+4. Python 타입: SQLAlchemy 자체관리 (Phase 5 재검토)
+5. git 정책: `database.types.ts` 커밋 (1인개발, 오프라인 빌드)
+6. 주입 대상: client.ts + server.ts + middleware.ts 3곳 전부
+7. 파일 경로: `apps/web/src/lib/supabase/database.types.ts`
+
+**구현 완료 (2026-04-07):**
+- database.types.ts 생성 (1290줄, 22테이블+2뷰+9enum): done
+- 제네릭 주입 3곳 (client/server/middleware): done
+- turbo 체인 gen-types→typecheck→build: done (11.9초 전체 빌드 통과)
+- apps/web/package.json gen-types 스크립트: done
 
 #### 4C. 온보딩 UI — planned
 - Zod 스키마 (form validation + API 계약): planned
@@ -95,6 +114,7 @@
 
 ### P2 — Phase 4 나머지
 - [x] 첫 마이그레이션 (profiles, dogs, dog_env, dog_memberships + 전체 스키마)
+- [x] DB 스키마 검증 테스트 191건 (supabase/tests/)
 - [ ] supabase gen types → database.types.ts 파이프라인
 - [ ] Zod 스키마 (온보딩 form validation)
 - [ ] 온보딩 3단계 UI
