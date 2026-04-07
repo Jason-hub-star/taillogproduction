@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Tailwind v4 @theme — raw 값으로 직접 연결 (순환참조 방지)
+ * tokens.css의 :root 변수와 동일한 값을 사용한다.
+ */
+@theme {
+  /* Colors — raw 값 직접 지정 */
+  --color-bg: #f6f9fc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #ecfdf5;
+  --color-surface-info: #eff6ff;
+  --color-border: #e2e8f0;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-accent: #10b981;
+  --color-accent-strong: #059669;
+  --color-accent-soft: #ecfdf5;
+  --color-success-bg: #ecfdf5;
+  --color-success-text: #059669;
+  --color-warning-bg: #fff7ed;
+  --color-warning-text: #d97706;
+  --color-kakao-bg: #fee500;
+  --color-kakao-text: #191919;
+
+  /* Typography */
+  --font-heading: "Plus Jakarta Sans", "Pretendard Variable", Pretendard, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+
+  /* Font size — Tailwind text-* 유틸리티로 사용 가능 */
+  --text-hero: clamp(2rem, 1.7rem + 1.8vw, 2.7rem);
+  --text-title-1: 1.75rem;
+  --text-title-2: 1.25rem;
+  --text-body: 0.95rem;
+  --text-caption: 0.75rem;
+
+  /* Tracking */
+  --tracking-tight: -0.04em;
+  --tracking-ui: -0.01em;
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --shadow-none: none;
+
+  /* Spacing */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 32px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-normal: 220ms;
+  --ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/*
+ * Base styles
+ */
+html {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  letter-spacing: var(--tracking-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}

@@ -1,15 +1,29 @@
 # 레거시 프로젝트 (참조용, git 추적 제외)
-dogpose/
-dog-mcp/
 DogCoach/
+dog-mcp/
 dogfitai/
+dogpose/
+skills/
 
 # Dependencies
 node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+
+# Turbo
+.turbo/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
 .venv/
 venv/
+*.egg-info/
+dist/
 
 # Environment
 .env
@@ -17,16 +31,13 @@ venv/
 .env.*.local
 
 # IDE
-.vscode/
 .idea/
+.vscode/
 *.swp
 *.swo
 .DS_Store
 
-# Build
-.next/
-out/
-dist/
+# Build output
 build/
 
 # Debug
@@ -36,3 +47,30 @@ yarn-error.log*
 
 # Supabase
 supabase/.temp/
+
+# ── Design outputs ──
+/scripts/node_modules/
+/scripts/.env
+/docs/design/stitch-outputs/*
+!/docs/design/stitch-outputs/.gitkeep
+/docs/design/stitch-outputs-v2/*
+!/docs/design/stitch-outputs-v2/.gitkeep
+/docs/design/stitch-rerendered-v2/*
+!/docs/design/stitch-rerendered-v2/.gitkeep
+/docs/design/stitch-mobile-concepts/*
+!/docs/design/stitch-mobile-concepts/.gitkeep
+/docs/design/stitch-mobile-rerendered/*
+!/docs/design/stitch-mobile-rerendered/.gitkeep
+/docs/design/mobile-concepts-v3/*
+!/docs/design/mobile-concepts-v3/.gitkeep
+/docs/design/mobile-renders-v3/*
+!/docs/design/mobile-renders-v3/.gitkeep
+/docs/design/mobile-concepts-signalcraft/*
+!/docs/design/mobile-concepts-signalcraft/.gitkeep
+/docs/design/mobile-renders-signalcraft/*
+!/docs/design/mobile-renders-signalcraft/.gitkeep
+/docs/design/s02-seven-screens-html/*
+!/docs/design/s02-seven-screens-html/.gitkeep
+/docs/design/s02-seven-screens-png/*
+!/docs/design/s02-seven-screens-png/.gitkeep
+"docs/스티치 api.txt"

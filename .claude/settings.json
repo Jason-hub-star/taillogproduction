@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/family/jason/taillogproduction/.claude/hooks/self-review-gate.sh",
+            "timeout": 5,
+            "statusMessage": "Self-review 체크..."
+          }
+        ]
+      }
+    ]
+  }
+}

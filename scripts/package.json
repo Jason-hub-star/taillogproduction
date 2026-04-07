@@ -1,0 +1,22 @@
+{
+  "name": "taillog-stitch-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate-mockups": "tsx generate-mockups.ts",
+    "generate-mockups-v2": "tsx generate-mockups-v2.ts",
+    "generate-mobile-concepts": "tsx generate-mobile-concepts.ts",
+    "render-mobile-concepts-v3": "tsx render-mobile-concepts-v3.ts",
+    "render-mobile-concepts-signalcraft": "tsx render-mobile-concepts-signalcraft.ts",
+    "render-s02-seven-screens": "tsx render-s02-seven-screens.ts",
+    "download-stitch-html": "tsx download-stitch-html.ts",
+    "generate-recovery-mockups": "tsx generate-recovery-mockups.ts",
+    "generate-single-mockup": "tsx generate-single-mockup.ts"
+  },
+  "dependencies": {
+    "@google/stitch-sdk": "^0.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6"
+  }
+}

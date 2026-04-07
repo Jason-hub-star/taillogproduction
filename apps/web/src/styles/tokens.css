@@ -1,0 +1,79 @@
+/*
+ * Taillog S02 Design Tokens — SSOT
+ * Source: UI-SPEC.md § S02 디자인 토큰
+ *
+ * 이 파일이 색상, 폰트, 간격, radius, shadow의 유일한 정의 소스다.
+ * 컴포넌트에서 hex/rgb 하드코딩 금지 — 반드시 토큰을 참조한다.
+ */
+
+:root {
+  /* ── Raw Colors ── */
+  --mint-500: #10b981;
+  --mint-600: #059669;
+  --mint-50: #ecfdf5;
+  --teal-500: #0ea5a4;
+  --blue-50: #eff6ff;
+  --slate-50: #f6f9fc;
+  --slate-100: #e2e8f0;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-900: #0f172a;
+  --white: #ffffff;
+  --amber-50: #fff7ed;
+  --amber-600: #d97706;
+  --yellow-kakao: #fee500;
+  --kakao-text: #191919;
+
+  /* ── Semantic Colors ── */
+  --color-bg: var(--slate-50);
+  --color-surface: var(--white);
+  --color-surface-soft: var(--mint-50);
+  --color-surface-info: var(--blue-50);
+  --color-border: var(--slate-100);
+  --color-text-primary: var(--slate-900);
+  --color-text-secondary: var(--slate-500);
+  --color-accent: var(--mint-500);
+  --color-accent-strong: var(--mint-600);
+  --color-accent-soft: var(--mint-50);
+  --color-success-bg: var(--mint-50);
+  --color-success-text: var(--mint-600);
+  --color-warning-bg: var(--amber-50);
+  --color-warning-text: var(--amber-600);
+  --color-kakao-bg: var(--yellow-kakao);
+  --color-kakao-text: var(--kakao-text);
+
+  /* ── Typography ── */
+  --font-heading: "Plus Jakarta Sans", "Pretendard Variable", Pretendard, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --text-hero: clamp(2rem, 1.7rem + 1.8vw, 2.7rem);
+  --text-title-1: 1.75rem;
+  --text-title-2: 1.25rem;
+  --text-body: 0.95rem;
+  --text-caption: 0.75rem;
+  --tracking-tight: -0.04em;
+  --tracking-ui: -0.01em;
+
+  /* ── Radius ── */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ── Spacing ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+
+  /* ── Shadow ── */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --shadow-none: none;
+
+  /* ── Motion ── */
+  --duration-fast: 120ms;
+  --duration-normal: 220ms;
+  --ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+}
